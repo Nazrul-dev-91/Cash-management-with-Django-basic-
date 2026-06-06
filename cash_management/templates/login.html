@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+  <div class="card shadow p-4 bg-white border-0" style="width: 100%; max-width: 400px;">
+    <h3 class="text-center mb-3 text-success fw-bold">{{ title }}</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">Username</label>
+        <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+      </div>
+      <button type="submit" class="btn btn-success w-100 mt-2 py-2">Sign In</button>
+    </form>
+    <div class="text-center mt-3 small">
+      New user? <a href="{% url 'register' %}" class="text-decoration-none text-success">Register Account</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

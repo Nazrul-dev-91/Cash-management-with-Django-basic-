@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="row g-4">
+    
+    <div class="col-12">
+      <div class="card p-4 shadow-sm border-0 bg-white">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2>Cash Management Dashboard</h2>
+          <div>
+            <a href="{% url 'add_cash' %}" class="btn btn-success me-2">+ Add Cash</a>
+            <a href="{% url 'add_expense' %}" class="btn btn-danger">- Log Expense</a>
+          </div>
+        </div>
+        
+        <div class="row g-3 text-center">
+          <div class="col-md-4">
+            <div class="p-3 bg-success text-white rounded">
+              <h5>Total Inflow / Cash Received</h5>
+              <h3>${{ total_income }}</h3>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 bg-danger text-white rounded">
+              <h5>Total Outflow / Expenses</h5>
+              <h3>${{ total_expense }}</h3>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 {% if net_balance < 0 %}bg-warning text-dark{% else %}bg-primary text-white{% endif %} rounded">
+              <h5>Net Liquidity Balance</h5>
+              <h3>${{ net_balance }}</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm border-0 bg-white h-100">
+        <h4 class="mb-3 text-success fw-bold">Inflow Logs (Cash Added)</h4>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-success">
+              <tr>
+                <th>Source</th>
+                <th>Date</th>
+                <th class="text-end">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for cash in cash_records %}
+                <tr>
+                  <td><strong>{{ cash.source }}</strong><br><small class="text-muted">{{ cash.description|truncatechars:30 }}</small></td>
+                  <td><small>{{ cash.datetime|date:"M d, Y - P" }}</small></td>
+                  <td class="text-end text-success fw-bold">+${{ cash.amount }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="3" class="text-center text-muted py-4">No cash history found inside logs.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm border-0 bg-white h-100">
+        <h4 class="mb-3 text-danger fw-bold">Outflow Logs (Expenses)</h4>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-danger">
+              <tr>
+                <th>Description</th>
+                <th>Date</th>
+                <th class="text-end">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for exp in expense_records %}
+                <tr>
+                  <td><strong>{{ exp.description|truncatechars:40 }}</strong></td>
+                  <td><small>{{ exp.datetime|date:"M d, Y - P" }}</small></td>
+                  <td class="text-end text-danger fw-bold">-${{ exp.amount }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="3" class="text-center text-muted py-4">No expense items found inside logs.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

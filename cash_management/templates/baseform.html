@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container col-md-6 mt-4">
+  <div class="card p-4 shadow-sm border-0 bg-white">
+    <h3 class="mb-3 text-dark fw-bold">{{ title }}</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success w-100 mt-3 py-2">{{ btn }}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
